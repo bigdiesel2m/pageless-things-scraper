@@ -8,12 +8,12 @@ on:
       - main
 jobs:
   generate-page-ids:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5 
         with:
-          python-version: '3.12.1'
+          python-version: '>=3.12'
       - run: pip install requests
       - run: python idscrape.py
       - uses: actions/setup-java@v4
